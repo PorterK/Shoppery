@@ -16,14 +16,16 @@ import java.util.List;
 /**
  * Walks a customer from where they are to a spot. The route comes from Minecraft's
  * own pathfinding (so they go round counters and through doors), and the customer
- * glides along it at a gentle stroll. Their AI stays off so villager brains can't
- * wander them off to bed. If there's no route, or they get stuck, they slip
+ * glides along it at a gentle stroll. They're kept "unaware" so villager brains
+ * can't wander them off to bed. If there's no route, or they get stuck, they slip
  * through in a little puff of cloud instead.
  */
 final class Walker {
 
     /** How many legs were walked along a path vs. poofed (for the self-test report). */
     static int walkedLegs, poofedLegs;
+    /** Why the last route couldn't be found (for the self-test report). */
+    static String lastRouteProblem = "none";
 
     private final ShopperyPlugin plugin;
     private final Villager villager;
@@ -74,15 +76,26 @@ final class Walker {
             pathfinder.setCanPassDoors(true);
             Pathfinder.PathResult path = pathfinder.findPath(target, 0);
             if (path == null || !path.canReachFinalPoint()) path = pathfinder.findPath(target, 1);
-            if (path == null || !path.canReachFinalPoint()) return null;
+            if (path == null) {
+                lastRouteProblem = "no path (onGround=" + villager.isOnGround() + ")";
+                return null;
+            }
+            if (!path.canReachFinalPoint()) {
+                lastRouteProblem = "path can't reach the spot";
+                return null;
+            }
             List<Location> list = new ArrayList<>();
             for (Location p : path.getPoints()) list.add(new Location(p.getWorld(), p.getBlockX() + 0.5, p.getY(), p.getBlockZ() + 0.5));
             if (list.isEmpty()) return null;
             Location last = list.getLast();
-            if (last.distanceSquared(target) > 2.5 * 2.5) return null;
+            if (last.distanceSquared(target) > 2.5 * 2.5) {
+                lastRouteProblem = "path ends too far away";
+                return null;
+            }
             list.add(target.clone());
             return list;
         } catch (RuntimeException e) {
+            lastRouteProblem = e.toString();
             return null;
         }
     }

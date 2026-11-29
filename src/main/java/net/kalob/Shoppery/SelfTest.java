@@ -208,8 +208,9 @@ final class SelfTest {
         long earned = 0;
         for (Resource r : Resource.values()) earned += shop.earned(r);
         expect(earned > 0, "shop earned nothing");
+        expect(Walker.walkedLegs > 0, "customers never walked a real path (every leg poofed)");
         notes.add("sale after " + ticks + " ticks; register holds " + registerHolds() + " resource items; "
-                + "legs walked " + Walker.walkedLegs + ", poofed " + Walker.poofedLegs);
+                + "legs walked " + Walker.walkedLegs + ", poofed " + Walker.poofedLegs + " (last problem: " + Walker.lastRouteProblem + ")");
     }
 
     private void checkClose() {

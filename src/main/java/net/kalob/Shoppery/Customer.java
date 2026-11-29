@@ -67,7 +67,8 @@ final class Customer {
         this.name = NAMES[random.nextInt(NAMES.length)];
         World world = door.getWorld();
         this.villager = world.spawn(door, Villager.class, v -> {
-            v.setAI(false);
+            // Unaware rather than AI-off: no villager brain, but gravity still works, which pathfinding needs.
+            v.setAware(false);
             v.setInvulnerable(true);
             v.setSilent(true);
             v.setPersistent(false);
