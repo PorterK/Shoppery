@@ -1,0 +1,21 @@
+name: Shoppery
+version: '${version}'
+main: net.kalob.Shoppery.ShopperyPlugin
+api-version: '26.3'
+description: Build a cozy shop, stock its shelves, and villager customers come in and pay you in resources.
+author: PorterK
+website: https://github.com/PorterK/Shoppery
+
+commands:
+  shop:
+    description: Set up and run your shop
+    usage: /<command> [create|open|close|register|door|price|prices|stats|collect|invite|show|size|trust|untrust|rename|delete|list]
+    aliases: [shoppery]
+
+permissions:
+  shoppery.use:
+    description: Create and run your own shops
+    default: true
+  shoppery.admin:
+    description: Manage anyone's shop, ignore the shop limit, reload the config
+    default: op

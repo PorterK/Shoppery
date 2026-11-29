@@ -1,0 +1,45 @@
+# Shoppery: build a shop, stock its shelves, and villagers come to buy things,
+# paying in real resources at your register.
+
+shop:
+  # How far a new shop reaches from where you stand when you run /shop create.
+  default-radius: 8
+  # The biggest /shop size allowed.
+  max-radius: 16
+  # How far below and above that spot the shop goes.
+  depth-below: 2
+  height-above: 6
+  # How many shops one player can own (admins ignore this).
+  max-shops-per-player: 3
+
+customers:
+  # A new customer turns up at a random time between these (in seconds).
+  min-seconds-between: 25
+  max-seconds-between: 90
+  # Most customers in one shop at a time.
+  max-at-once: 3
+  # How picky customers are, from 0.01 (very) to 1 (buy almost anything).
+  # Food and cheap things sell fastest; pricey or overpriced things wait for the right customer.
+  buy-chance: 0.3
+  # How long a customer looks at each shelf before deciding (seconds).
+  browse-seconds-min: 3
+  browse-seconds-max: 7
+  # Walking speed in blocks per tick (0.11 is a gentle stroll).
+  walk-speed: 0.11
+  # Customers only come while a player is within this many blocks of the shop (0 = whenever it's loaded).
+  need-player-within: 48
+  # Most items one customer buys in a visit.
+  max-items-per-customer: 2
+
+# Tell the shop owner in chat each time something sells.
+announce-sales: true
+
+# Server-wide price tags, used when a shop hasn't set its own with /shop price.
+# Anything not listed gets an automatic price based on what it's worth.
+# Resources: copper, iron, gold, emerald, diamond, netherite.
+prices:
+  # COOKED_SALMON: 2 iron
+  # ENCHANTED_BOOK: 3 emerald
+
+# Worlds where shops don't work.
+disabled-worlds: []
