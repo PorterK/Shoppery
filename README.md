@@ -1,6 +1,6 @@
 # Shoppery
 
-A Paper plugin for **Minecraft 26.3**: run your own cozy little shop. Build it however you like, put anything you want on the shelves, open up, and villager customers come in. They browse, pick things up, carry them to your register and **pay in real resources** (copper, iron, gold, emeralds, diamonds or netherite) that land in your register chest.
+A Paper plugin for **Minecraft 26.4.1**: run your own cozy little shop. Build it however you like, put anything you want on the shelves, open up, and villager customers come in. They browse, pick things up, carry them to your register and **pay in real resources** (copper, iron, gold, emeralds, diamonds or netherite) that land in your register chest.
 
 Perfect for all those random things you fish up.
 
@@ -8,7 +8,7 @@ Perfect for all those random things you fish up.
 
 **[⬇ Shoppery.jar (latest build)](https://github.com/PorterK/Shoppery/releases/download/latest/Shoppery.jar)**
 
-Drop it into your server's `plugins/` folder and restart. You need Paper 26.3 running on Java 25.
+Drop it into your server's `plugins/` folder and restart. You need Paper 26.4.1 running on Java 25.
 
 ## Setting up a shop
 
@@ -90,4 +90,4 @@ Only you (and helpers you add with `/shop trust <player>`) can open the shop's s
 ./gradlew build    # needs JDK 25 → build/libs/Shoppery-<version>.jar
 ```
 
-GitHub Actions builds every push and tests it on a live Paper 26.3 server: it builds a little shop, sends in a customer, and checks that they buy something and pay at the register. Pushes to `main` update the **latest** release. Pushing a tag like `v1.0.1` creates a versioned release.
+GitHub Actions builds every push and tests it on a live Paper 26.4.1 server: it builds a little shop, sends in a customer, and checks that they buy something and pay at the register. Pushes to `main` update the **latest** release. Pushing a tag like `v1.0.1` creates a versioned release.

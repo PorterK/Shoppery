@@ -1,7 +1,7 @@
 name: Shoppery
 version: '${version}'
 main: net.kalob.Shoppery.ShopperyPlugin
-api-version: '26.3'
+api-version: '26.4.1'
 description: Build a cozy shop, stock its shelves, and villager customers come in and pay you in resources.
 author: PorterK
 website: https://github.com/PorterK/Shoppery
